@@ -115,7 +115,7 @@
       if (!reduced || transition < 1) requestRender();
     }
 
-    let lastDriftSection = -1;
+    let activeDriftSection = -1;
     let scrollFrame = 0;
 
     function updateDriftSection() {
@@ -126,8 +126,8 @@
         const rect = section.getBoundingClientRect();
         if (rect.top <= triggerY && rect.bottom > triggerY) currentSection = index;
       });
-      if (currentSection <= lastDriftSection) return;
-      lastDriftSection = currentSection;
+      if (currentSection < 0 || currentSection === activeDriftSection) return;
+      activeDriftSection = currentSection;
       selectStudy(nextRandomStudy());
     }
 
